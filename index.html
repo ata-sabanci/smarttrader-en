@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Trader SNIF-OFF 5.1 — Multi-Dimensional Market Intelligence</title>
+<meta name="description" content="A structural market analysis dashboard for TradingView. 6-scale trend engine, volume decomposition, efficiency coupling, and confluence scoring. 14-day free trial.">
+<meta name="theme-color" content="#0a0a14">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a14;--bg2:#10101e;--bg3:#161628;
+  --text:#e8e6df;--text2:#9c9a92;--text3:#6b6963;
+  --accent:#00d4ff;--accent2:#0fa;--gold:#e8b84b;--red:#ef476f;
+  --radius:12px;--max:720px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+section{padding:72px 0}
+
+/* ── Hero ── */
+.hero{text-align:center;padding:100px 0 64px}
+.hero-badge{display:inline-block;font-size:12px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,212,255,.25);border-radius:20px;padding:6px 16px;margin-bottom:24px}
+.hero h1{font-size:clamp(28px,5vw,42px);font-weight:700;line-height:1.2;margin-bottom:16px}
+.hero h1 span{color:var(--accent)}
+.hero p{font-size:18px;color:var(--text2);max-width:560px;margin:0 auto 32px}
+.hero-cta{display:inline-block;background:var(--accent);color:#0a0a14;font-weight:600;font-size:16px;padding:14px 32px;border-radius:8px;transition:opacity .2s}
+.hero-cta:hover{opacity:.85;text-decoration:none}
+
+/* ── Dashboard image ── */
+.dash-img{margin:0 auto;max-width:680px;border-radius:var(--radius);overflow:hidden;border:1px solid rgba(255,255,255,.08);box-shadow:0 0 80px rgba(0,212,255,.06)}
+.dash-img img{width:100%;display:block}
+.dash-placeholder{background:var(--bg2);height:340px;display:flex;align-items:center;justify-content:center;color:var(--text3);font-size:14px}
+
+/* ── Modules ── */
+.modules{background:var(--bg2)}
+.mod-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:40px}
+.mod-card{background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:28px 24px}
+.mod-card h3{font-size:17px;font-weight:600;margin-bottom:8px;color:var(--text)}
+.mod-card p{font-size:14px;color:var(--text2);line-height:1.7}
+.mod-accent{width:32px;height:3px;border-radius:2px;margin-bottom:16px}
+
+.section-label{font-size:13px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:var(--accent);margin-bottom:12px}
+.section-title{font-size:clamp(22px,4vw,30px);font-weight:700;line-height:1.25}
+
+/* ── Stats ── */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:20px;margin-top:48px}
+.stat{text-align:center}
+.stat-num{font-size:32px;font-weight:700;color:var(--accent)}
+.stat-label{font-size:13px;color:var(--text3);margin-top:4px}
+
+/* ── AI Prompt ── */
+.ai-section{background:var(--bg2)}
+.ai-box{background:var(--bg3);border:1px solid rgba(0,212,255,.12);border-radius:var(--radius);padding:32px;text-align:center;margin-top:32px}
+.ai-box p{font-size:15px;color:var(--text2);margin-bottom:20px;max-width:520px;margin-left:auto;margin-right:auto}
+.ai-link{display:inline-block;border:1px solid var(--accent);color:var(--accent);font-weight:500;font-size:15px;padding:12px 28px;border-radius:8px;transition:background .2s,color .2s}
+.ai-link:hover{background:var(--accent);color:#0a0a14;text-decoration:none}
+
+/* ── Pricing ── */
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;margin-top:40px}
+.price-card{background:var(--bg3);border:1px solid rgba(255,255,255,.06);border-radius:var(--radius);padding:32px;text-align:center}
+.price-card.featured{border-color:rgba(0,212,255,.3);box-shadow:0 0 40px rgba(0,212,255,.06)}
+.price-amount{font-size:36px;font-weight:700;margin:12px 0 4px}
+.price-period{font-size:14px;color:var(--text3)}
+.price-label{font-size:15px;font-weight:600;color:var(--text2)}
+.price-note{font-size:13px;color:var(--text3);margin-top:12px}
+
+/* ── Trial Form ── */
+.trial{background:var(--bg2)}
+.trial-box{background:var(--bg3);border:1px solid rgba(0,255,170,.12);border-radius:var(--radius);padding:40px 32px;text-align:center;max-width:480px;margin:32px auto 0}
+.trial-box p{font-size:15px;color:var(--text2);margin-bottom:24px}
+.trial-input{width:100%;background:var(--bg);border:1px solid rgba(255,255,255,.12);border-radius:8px;padding:14px 16px;color:var(--text);font-size:15px;font-family:inherit;outline:none;margin-bottom:16px;transition:border-color .2s}
+.trial-input:focus{border-color:var(--accent)}
+.trial-input::placeholder{color:var(--text3)}
+.trial-btn{width:100%;background:var(--accent2);color:#0a0a14;font-weight:600;font-size:16px;padding:14px;border:none;border-radius:8px;cursor:pointer;font-family:inherit;transition:opacity .2s}
+.trial-btn:hover{opacity:.85}
+.trial-btn:disabled{opacity:.5;cursor:not-allowed}
+.trial-msg{margin-top:16px;font-size:14px;min-height:20px}
+.trial-ok{color:var(--accent2)}
+.trial-err{color:var(--red)}
+
+/* ── Footer ── */
+footer{border-top:1px solid rgba(255,255,255,.06);padding:40px 0;text-align:center}
+footer p{font-size:13px;color:var(--text3)}
+footer a{color:var(--text2)}
+.social{display:flex;gap:24px;justify-content:center;margin-bottom:16px}
+.social a{color:var(--text2);font-size:14px;font-weight:500;transition:color .2s}
+.social a:hover{color:var(--accent);text-decoration:none}
+
+/* ── Fade-up animation ── */
+.fade-up{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s ease}
+.fade-up.visible{opacity:1;transform:translateY(0)}
+
+/* ── Glow ── */
+.glow{position:absolute;width:320px;height:320px;border-radius:50%;filter:blur(120px);opacity:.08;pointer-events:none;z-index:0}
+.glow-blue{background:var(--accent);top:-100px;right:-60px}
+.glow-green{background:var(--accent2);bottom:-80px;left:-40px}
+.relative{position:relative;overflow:hidden}
+
+@media(max-width:600px){
+  .hero{padding:64px 0 48px}
+  section{padding:56px 0}
+  .mod-grid,.price-grid{grid-template-columns:1fr}
+  .trial-box{padding:28px 20px}
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ Hero ═══ -->
+<section class="hero relative">
+  <div class="glow glow-blue"></div>
+  <div class="wrap">
+    <div class="hero-badge fade-up">TradingView Indicator</div>
+    <h1 class="fade-up">See the structure.<br><span>Trade with clarity.</span></h1>
+    <p class="fade-up">Smart Trader SNIF-OFF 5.1 reads 6 time scales, measures trend alignment, detects reversals, and uncovers hidden macro bias. One dashboard, every dimension.</p>
+    <a href="#trial" class="hero-cta fade-up">Start 14-day free trial</a>
+  </div>
+</section>
+
+<!-- ═══ Dashboard Screenshot ═══ -->
+<section style="padding:0 0 48px">
+  <div class="wrap">
+    <div class="dash-img fade-up">
+      <!-- Replace src with actual dashboard screenshot -->
+      <div class="dash-placeholder">Dashboard screenshot — replace with your XAU/USD image</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Core Modules ═══ -->
+<section class="modules relative" id="features">
+  <div class="glow glow-green"></div>
+  <div class="wrap">
+    <p class="section-label fade-up">What it reads</p>
+    <h2 class="section-title fade-up">Five dimensions on every candle</h2>
+    <div class="mod-grid">
+      <div class="mod-card fade-up">
+        <div class="mod-accent" style="background:var(--accent)"></div>
+        <h3>Trend Engine</h3>
+        <p>6-scale slope analysis grouped into Micro, Meso, and Macro tiers. 11 signal states from Strong Uptrend to Reversal Confirmed. Alignment scoring and tanh-weighted conviction.</p>
+      </div>
+      <div class="mod-card fade-up">
+        <div class="mod-accent" style="background:var(--accent2)"></div>
+        <h3>Candle Efficiency</h3>
+        <p>Measures how much of each candle's energy translates into directional movement. 19 coupled states cross-referenced with the active trend. Momentum tracking built in.</p>
+      </div>
+      <div class="mod-card fade-up">
+        <div class="mod-accent" style="background:var(--gold)"></div>
+        <h3>Volume Intelligence</h3>
+        <p>CLV-based volume decomposition into buy and sell pressure. 19 scenarios from Healthy Buy Support to Capitulation. Optional intrabar footprint on Essential+ plans.</p>
+      </div>
+      <div class="mod-card fade-up">
+        <div class="mod-accent" style="background:#a78bfa"></div>
+        <h3>Trade Finder</h3>
+        <p>Confluence Matrix Engine synthesizing all 5 dimensions into a single pressure score. Gram matrix coherence, Jordan dual-score, and Schmitt-trigger hysteresis for clean entries.</p>
+      </div>
+      <div class="mod-card fade-up">
+        <div class="mod-accent" style="background:var(--red)"></div>
+        <h3>MEM Oscillator</h3>
+        <p>Market Energy Matrix. A 14-dimension composite sensor with MACD mode. Reads the structural energy of the entire system in one pane.</p>
+      </div>
+      <div class="mod-card fade-up">
+        <div class="mod-accent" style="background:var(--text3)"></div>
+        <h3>55 Alerts</h3>
+        <p>Every state the dashboard can display has a matching alert. 11 trend, 17 efficiency, 18 volume, 3 momentum, 2 conviction, 3 trade finder, 1 live spike. Zero repaint.</p>
+      </div>
+    </div>
+
+    <div class="stats fade-up">
+      <div class="stat"><div class="stat-num">6</div><div class="stat-label">Time scales</div></div>
+      <div class="stat"><div class="stat-num">11</div><div class="stat-label">Trend states</div></div>
+      <div class="stat"><div class="stat-num">55</div><div class="stat-label">Alerts</div></div>
+      <div class="stat"><div class="stat-num">7</div><div class="stat-label">Languages</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ AI Prompt ═══ -->
+<section class="ai-section" id="ai">
+  <div class="wrap">
+    <p class="section-label fade-up">AI-powered analysis</p>
+    <h2 class="section-title fade-up">Your dashboard speaks to AI</h2>
+    <div class="ai-box fade-up">
+      <p>Send a screenshot of your dashboard to Claude, ChatGPT, or Gemini with the dedicated prompt. It reads every visible module and returns a structured analysis.</p>
+      <a href="https://docs.google.com/document/d/17M_a8IqH0q4v-PdXnfK6k93KB1rLFOb9QrRrKmlfLdI/" target="_blank" rel="noopener" class="ai-link" id="promptLink">Open the AI prompt</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Pricing ═══ -->
+<section id="pricing">
+  <div class="wrap">
+    <p class="section-label fade-up">Pricing</p>
+    <h2 class="section-title fade-up">One plan. Full access.</h2>
+    <div class="price-grid">
+      <div class="price-card fade-up">
+        <p class="price-label">International</p>
+        <div class="price-amount" style="color:var(--accent)">$100</div>
+        <p class="price-period">per year via SWIFT transfer</p>
+        <p class="price-note">All modules, all alerts, all languages. Desktop and mobile dashboard included.</p>
+      </div>
+      <div class="price-card featured fade-up">
+        <p class="price-label">Turkey</p>
+        <div class="price-amount" style="color:var(--accent2)">2,500 TL</div>
+        <p class="price-period">per year</p>
+        <a href="https://www.shopier.com/ata_sabanci/45305642" target="_blank" rel="noopener" class="hero-cta" style="margin-top:20px;display:inline-block;background:var(--accent2);font-size:14px;padding:12px 24px" id="shopierBtn">Pay with Shopier</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Trial ═══ -->
+<section class="trial" id="trial">
+  <div class="wrap">
+    <p class="section-label fade-up">Free trial</p>
+    <h2 class="section-title fade-up" style="text-align:center">14 days. Full access. No payment.</h2>
+    <div class="trial-box fade-up">
+      <p>Enter your TradingView username and we will activate your trial within 24 hours.</p>
+      <input type="text" class="trial-input" id="tvUsername" placeholder="TradingView username" autocomplete="off">
+      <button class="trial-btn" id="trialBtn" onclick="submitTrial()">Request free trial</button>
+      <div class="trial-msg" id="trialMsg"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ Footer ═══ -->
+<footer>
+  <div class="wrap">
+    <div class="social">
+      <a href="https://www.tradingview.com/u/ata_sabanci" target="_blank" rel="noopener">TradingView</a>
+      <a href="https://x.com/sabanci_ata" target="_blank" rel="noopener">X (Twitter)</a>
+      <a href="https://www.youtube.com/@Ata.Sabanci" target="_blank" rel="noopener">YouTube</a>
+    </div>
+    <p>Smart Trader SNIF-OFF 5.1 by Ata Sabanci. Structural observation only, not financial advice.</p>
+  </div>
+</footer>
+
+<!-- ═══ X Pixel (opxio) ═══ -->
+<script>
+!function(e,t,n,s,u,a){e.twq||(s=e.twq=function(){s.exe?s.exe.apply(s,arguments):s.queue.push(arguments)},s.version='1.1',s.queue=[],u=t.createElement(n),u.async=!0,u.src='https://static.ads-twitter.com/uwt.js',a=t.getElementsByTagName(n)[0],a.parentNode.insertBefore(u,a))}(window,document,'script');
+twq('config','opxio');
+</script>
+
+<!-- ═══ Scripts ═══ -->
+<script>
+// ── Fade-up on scroll ──
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');obs.unobserve(e.target)}})
+},{threshold:0.15});
+document.querySelectorAll('.fade-up').forEach(el=>obs.observe(el));
+
+// ── X Pixel events ──
+let pricingFired=false;
+const pricingEl=document.getElementById('pricing');
+if(pricingEl){
+  const pObs=new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{if(e.isIntersecting&&!pricingFired){pricingFired=true;twq('event','tw-opxio-re0kb',{})}})
+  },{threshold:0.3});
+  pObs.observe(pricingEl);
+}
+
+document.getElementById('promptLink').addEventListener('click',function(){
+  twq('event','tw-opxio-re0kd',{});
+});
+
+const shopierBtn=document.getElementById('shopierBtn');
+if(shopierBtn){shopierBtn.addEventListener('click',function(){twq('event','tw-opxio-re0eb',{})})}
+
+// ── Trial form submission via Google Forms ──
+function submitTrial(){
+  const input=document.getElementById('tvUsername');
+  const btn=document.getElementById('trialBtn');
+  const msg=document.getElementById('trialMsg');
+  const username=input.value.trim();
+
+  if(!username){
+    msg.className='trial-msg trial-err';
+    msg.textContent='Please enter your TradingView username.';
+    return;
+  }
+
+  btn.disabled=true;
+  btn.textContent='Sending...';
+
+  const formUrl='https://docs.google.com/forms/d/e/1FAIpQLSdtTPQrBlyGmujpBSKp__YIGgb_SFQz4fFzmeGc9Hi543ZGeA/formResponse';
+  const formData=new URLSearchParams();
+  formData.append('entry.176496719',username);
+  formData.append('entry.1993368439','EN');
+
+  fetch(formUrl,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:formData.toString()})
+  .then(()=>{
+    msg.className='trial-msg trial-ok';
+    msg.textContent='Request received. We will activate your trial within 24 hours.';
+    input.value='';
+    btn.textContent='Sent';
+    twq('event','tw-opxio-re0ka',{});
+  })
+  .catch(()=>{
+    msg.className='trial-msg trial-err';
+    msg.textContent='Something went wrong. Please DM @sabanci_ata on TradingView.';
+    btn.disabled=false;
+    btn.textContent='Request free trial';
+  });
+}
+
+// Submit on Enter key
+document.getElementById('tvUsername').addEventListener('keydown',function(e){
+  if(e.key==='Enter')submitTrial();
+});
+</script>
+
+</body>
+</html>
